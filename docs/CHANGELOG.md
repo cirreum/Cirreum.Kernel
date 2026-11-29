@@ -12,6 +12,8 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+## [2.3.2] - 2026-11-29
+
 ### Updated
 
 - Updated NuGet packages to the .NET 10.0.15 servicing release
