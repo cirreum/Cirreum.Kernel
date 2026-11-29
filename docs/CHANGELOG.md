@@ -12,6 +12,13 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+### Updated
+
+- Updated NuGet packages to the .NET 10.0.15 servicing release
+  (`Microsoft.Extensions.DependencyInjection.Abstractions` and
+  `Microsoft.Extensions.Logging.Abstractions` 10.0.15,
+  `Microsoft.Extensions.Telemetry.Abstractions` 10.11.1).
+
 ## [2.3.1] - 2026-10-26
 
 ### Fixed
