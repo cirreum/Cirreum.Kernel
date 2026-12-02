@@ -17,6 +17,12 @@ namespace Cirreum.Security;
 /// where availability varies per user on a single scheme — a federated account may arrive
 /// with full profile claims while a local account on the same scheme arrives thin.
 /// </para>
+/// <para>
+/// The roles declaration selects where a caller's roles resolve from. The profile
+/// declaration is recorded on <see cref="SchemeClaimAuthority.Profile"/> and does not
+/// change how profile claims resolve: a native claim is used when the token carries one,
+/// and a claim the application minted into the token supplies the value otherwise.
+/// </para>
 /// </remarks>
 public enum ClaimAuthority {
 
@@ -28,15 +34,14 @@ public enum ClaimAuthority {
 	Unspecified = 0,
 
 	/// <summary>
-	/// The identity provider is authoritative. Claims it issues natively win over any the
-	/// application minted into the token.
+	/// The identity provider is authoritative. For roles this means the roles the token
+	/// carries are the caller's roles.
 	/// </summary>
 	IdentityProvider,
 
 	/// <summary>
 	/// The application's own store is authoritative. For roles this means a live per-request
-	/// lookup, so revocation takes effect immediately rather than at the next sign-in. For
-	/// profile it means claims the application minted into the token win over native ones.
+	/// lookup, so revocation takes effect immediately rather than at the next sign-in.
 	/// </summary>
 	ApplicationStore
 }
