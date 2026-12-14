@@ -21,12 +21,12 @@
 
 			Allowed dependencies here are .NET BCL / Microsoft.Extensions.* / well-known external NuGets only.
 		-->
-		<PackageReference Include="SmartFormat" Version="3.6.2" />
+		<PackageReference Include="SmartFormat" Version="3.7.0" />
 		<PackageReference Include="OpenTelemetry.Api" Version="1.20.1" />
 		<PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.20.1" />
 		<PackageReference Include="Microsoft.Extensions.Telemetry.Abstractions" Version="10.11.1" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
 	</ItemGroup>
 
 	<!-- InternalsVisibleTo: Local Development Only -->

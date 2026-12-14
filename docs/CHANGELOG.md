@@ -12,6 +12,14 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+### Updated
+
+- Updated NuGet packages to the .NET 10.0.16 security servicing release
+  (`Microsoft.Extensions.DependencyInjection.Abstractions` and
+  `Microsoft.Extensions.Logging.Abstractions` 10.0.16) and `SmartFormat` 3.7.0.
+- Clarified the `ClaimAuthority.Profile` documentation: the value is recorded and does not
+  change how profile claims resolve.
+
 ## [2.3.2] - 2026-11-29
 
 ### Updated
