@@ -12,6 +12,8 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+## [2.3.3] - 2026-12-14
+
 ### Updated
 
 - Updated NuGet packages to the .NET 10.0.16 security servicing release
