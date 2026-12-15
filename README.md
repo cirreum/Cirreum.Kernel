@@ -10,7 +10,7 @@
 
 ## Overview
 
-**Cirreum.Kernel** is the foundational base of the Cirreum framework. It contains the cross-host abstractions, contracts, value types, and sentinels that every Cirreum package consumes — directly or transitively — regardless of host (Server, WebAssembly, Serverless).
+**Cirreum.Kernel** is the foundational base of the Cirreum framework. It contains the cross-host abstractions, contracts, value types, and sentinels that every Cirreum package consumes — directly or transitively — regardless of host (Server, WebAssembly, Console).
 
 Kernel is dependency-light and deliberately small. It defines:
 
