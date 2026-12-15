@@ -50,10 +50,9 @@ Shape of the work:
   admin tools" and maps to `ActivityKind.Client`, both of which describe the client shape.
   Reword the member, and decide whether `Client` is still the right activity kind; changing it
   alters emitted telemetry.
-- The name itself invites the confusion. Consider whether the host and the member should carry
-  a name that says "backend process" rather than "console" (other frameworks use "worker",
-  "job" or "generic host" for this). A rename reaches the package names
-  (`Cirreum.Services.Console`, `Cirreum.Runtime.Console`), so settle it before the host is
-  widely adopted. A client console host, if ever built, takes its own member.
+- Naming, decided 2026-12-14: `Console` keeps its name and means the backend host
+  (`Cirreum.Services.Console`, `Cirreum.Runtime.Console`). A client console host, if ever
+  built, is named `Cli` or `Console.Client` and takes its own member; the choice between the
+  two is made when that host is designed.
 - Removing a member breaks any `switch` over the enum and any policy validator that lists it
   in `SupportedRuntimeTypes`, so the change is a major and every layer above re-pins.
