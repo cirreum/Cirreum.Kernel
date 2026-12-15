@@ -12,6 +12,10 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+### Fixed
+
+- XML documentation no longer refers to the retired serverless host.
+
 ## [2.3.3] - 2026-12-14
 
 ### Updated

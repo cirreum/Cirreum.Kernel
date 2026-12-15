@@ -44,7 +44,7 @@ public interface IAuthenticationBoundaryResolver {
 	/// <param name="userState">The authenticated user state.</param>
 	/// <param name="authenticationScheme">
 	/// The authentication scheme name that authenticated the caller, or <see langword="null"/>
-	/// when scheme is not applicable (e.g., Blazor WASM, Azure Functions binding context).
+	/// when scheme is not applicable (e.g., Blazor WASM).
 	/// </param>
 	AuthenticationBoundary Resolve(IUserState userState, string? authenticationScheme);
 }

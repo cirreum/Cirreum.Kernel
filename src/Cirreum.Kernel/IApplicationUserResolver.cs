@@ -12,7 +12,7 @@ namespace Cirreum;
 /// of the request or session to prevent redundant calls.
 /// </para>
 /// <para>
-/// This interface is shared across all runtime environments (WASM, Server, Serverless)
+/// This interface is shared across all runtime environments
 /// to provide a uniform application user resolution pattern.
 /// </para>
 /// </remarks>
