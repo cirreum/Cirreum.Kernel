@@ -43,9 +43,17 @@ Shape of the work:
   one names a host that may be built and the other may be set by application tests.
 - Keep `WebApi` and `WebApp` as two values. The server host behaves differently for each, so
   "server" is not one runtime type.
-- `Console` is documented as "A Console Client application - CLI apps, scripts, admin tools"
-  and maps to `ActivityKind.Client`. The console host also runs background workers and
-  run-once jobs. Reword the member, and decide whether `Client` is still the right activity
-  kind; changing it alters emitted telemetry.
+- `Console` means a backend console: a daemon, worker, scheduled job or operator tool that runs
+  with the application's own credentials and no signed-in user. It is not a client console
+  application, where a person signs in and the program calls an API on their behalf; no such
+  host exists. The member is documented as "A Console Client application - CLI apps, scripts,
+  admin tools" and maps to `ActivityKind.Client`, both of which describe the client shape.
+  Reword the member, and decide whether `Client` is still the right activity kind; changing it
+  alters emitted telemetry.
+- The name itself invites the confusion. Consider whether the host and the member should carry
+  a name that says "backend process" rather than "console" (other frameworks use "worker",
+  "job" or "generic host" for this). A rename reaches the package names
+  (`Cirreum.Services.Console`, `Cirreum.Runtime.Console`), so settle it before the host is
+  widely adopted. A client console host, if ever built, takes its own member.
 - Removing a member breaks any `switch` over the enum and any policy validator that lists it
   in `SupportedRuntimeTypes`, so the change is a major and every layer above re-pins.
