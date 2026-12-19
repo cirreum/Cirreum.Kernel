@@ -12,6 +12,8 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-18
+
 ### Changed
 
 - **`DomainContext.EntryPointActivityKind` is evaluated on each read.** It returns `Internal` when
