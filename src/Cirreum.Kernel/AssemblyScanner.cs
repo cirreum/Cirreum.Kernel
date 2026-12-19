@@ -13,7 +13,7 @@ public static class AssemblyScanner {
 
 	/// <summary>
 	/// Scans and returns all assemblies in the current application domain, 
-	/// excluding assemblies with predefined prefixes.
+	/// excluding well-known libraries.
 	/// </summary>
 	/// <remarks>
 	/// <para><b>Performance:</b></para>
@@ -53,8 +53,8 @@ public static class AssemblyScanner {
 	/// <returns>An enumerable collection of non-excluded assemblies.</returns>
 	/// <remarks>
 	/// <para><b>Default Exclusions:</b></para>
-	/// Assemblies with certain prefixes (e.g., "System", "Microsoft", "Azure") 
-	/// are excluded unless <paramref name="ignoreDefaultExclusions"/> is set to <see langword="true"/>.
+	/// Known libraries (e.g., "System", "Microsoft", "Azure") are excluded by whole name segment, so
+	/// "Azure" excludes "Azure.Core" but not "AzureOps", unless <paramref name="ignoreDefaultExclusions"/> is set to <see langword="true"/>.
 	/// 
 	/// <para><b>Exception Handling:</b></para>
 	/// The following exceptions are caught and ignored to ensure scanning continues smoothly:
@@ -68,20 +68,11 @@ public static class AssemblyScanner {
 
 		var seenNames = new HashSet<string>();
 
-		// Determine which exclusions to use
-		var exclusions = ignoreDefaultExclusions
-			? new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-			: new HashSet<string>(ExcludedAssemblyNames, StringComparer.OrdinalIgnoreCase);
-
-		if (customExclusions != null) {
-			exclusions.UnionWith(customExclusions);
-		}
-
 		foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies()) {
 			Assembly? scannedAssembly = null;
 
 			try {
-				var (excluded, name) = IsExcluded(assembly, exclusions);
+				var (excluded, name) = IsExcluded(assembly, customExclusions, ignoreDefaultExclusions);
 				if (excluded) {
 					continue;
 				}
@@ -201,7 +192,7 @@ public static class AssemblyScanner {
 		}
 	}
 
-	private static (bool, string) IsExcluded(Assembly assembly, HashSet<string> exclusions) {
+	private static (bool, string) IsExcluded(Assembly assembly, HashSet<string>? customExclusions, bool ignoreDefaultExclusions) {
 		if (assembly == null || assembly.IsDynamic) {
 			return (true, string.Empty);
 		}
@@ -211,10 +202,19 @@ public static class AssemblyScanner {
 			return (true, string.Empty);
 		}
 
-		var isExcluded = exclusions.Any(prefix =>
-			assemblyName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
+		return (IsExcludedName(assemblyName, customExclusions, ignoreDefaultExclusions), assemblyName);
+	}
 
-		return (isExcluded, assemblyName);
+	internal static bool IsExcludedName(string assemblyName, HashSet<string>? customExclusions, bool ignoreDefaultExclusions) {
+		// A default names a library: "Azure" excludes Azure.Core, not an application's AzureOps.
+		if (!ignoreDefaultExclusions && ExcludedAssemblyNames.Any(name =>
+			assemblyName.StartsWith(name, StringComparison.OrdinalIgnoreCase)
+			&& (assemblyName.Length == name.Length || assemblyName[name.Length] == '.'))) {
+			return true;
+		}
+
+		return customExclusions?.Any(prefix =>
+			assemblyName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) ?? false;
 	}
 
 	private static readonly HashSet<string> ExcludedAssemblyNames = new(StringComparer.OrdinalIgnoreCase) {
@@ -228,6 +228,7 @@ public static class AssemblyScanner {
 		"Azure",
 		"Amazon",
 		"AWS",
+		"AWSSDK",
 		"Google",
 	
 		// Common Libraries

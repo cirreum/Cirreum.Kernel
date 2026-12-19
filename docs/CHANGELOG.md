@@ -12,6 +12,14 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-12-19
+
+### Fixed
+
+- `AssemblyScanner` skipped an application assembly whose name only starts like a known library, such
+  as `Violations.Domain` (`Vio`) or `AzureOps.Domain` (`Azure`), so its handlers, messages and roles
+  were not found. Default exclusions now match a whole name segment. Custom exclusions are still
+  plain prefixes.
 ## [2.4.0] - 2026-12-18
 
 ### Changed
