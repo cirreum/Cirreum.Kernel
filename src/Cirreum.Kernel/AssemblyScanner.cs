@@ -217,7 +217,8 @@ public static class AssemblyScanner {
 			assemblyName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) ?? false;
 	}
 
-	private static readonly HashSet<string> ExcludedAssemblyNames = new(StringComparer.OrdinalIgnoreCase) {
+	private static readonly HashSet<string> ExcludedAssemblyNames = [
+		with(StringComparer.OrdinalIgnoreCase),
 		// .NET Framework
 		"System",
 		"Microsoft",
@@ -249,6 +250,6 @@ public static class AssemblyScanner {
 	
 		// Replaced by Conductor
 		"MediatR"         // Cirreum.Conductor replaces MediatR
-	};
+	];
 
 }

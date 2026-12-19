@@ -12,6 +12,19 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+### Breaking
+
+- Targets `net11.0` only. `net10.0` applications stay on 2.x.
+- Removed `DomainRuntimeType.Function` and `DomainRuntimeType.UnitTest`. No host set either. The
+  other members keep their numbers. See [MIGRATION-v3.md](MIGRATION-v3.md).
+
+### Changed
+
+- OpenTelemetry packages are on 1.22.0 and `Microsoft.Extensions.Telemetry.Abstractions` on 11.1.0.
+- `Microsoft.Extensions.DependencyInjection.Abstractions` and
+  `Microsoft.Extensions.Logging.Abstractions` are no longer package dependencies: .NET 11 supplies
+  them.
+
 ## [2.4.1] - 2026-12-19
 
 ### Fixed
@@ -20,6 +33,7 @@ guides linked at the bottom of each entry.
   as `Violations.Domain` (`Vio`) or `AzureOps.Domain` (`Azure`), so its handlers, messages and roles
   were not found. Default exclusions now match a whole name segment. Custom exclusions are still
   plain prefixes.
+
 ## [2.4.0] - 2026-12-18
 
 ### Changed

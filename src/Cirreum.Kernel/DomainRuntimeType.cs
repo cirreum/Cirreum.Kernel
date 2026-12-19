@@ -28,13 +28,6 @@ public enum DomainRuntimeType {
 	/// <summary>
 	/// A server that hosts a Web APP (OIDC/Authentication)
 	/// </summary>
-	WebApp = 4,
-	/// <summary>
-	/// A serverless function application (Azure Functions, AWS Lambda, etc.)
-	/// </summary>
-	Function = 5,
-	/// <summary>
-	/// A unit test runtime.
-	/// </summary>
-	UnitTest = 6
+	WebApp = 4
+	// 5 and 6 belonged to removed members.
 }

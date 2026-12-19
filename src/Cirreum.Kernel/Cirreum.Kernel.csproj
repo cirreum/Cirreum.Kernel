@@ -3,7 +3,7 @@
 	<PropertyGroup>
 		<AssemblyName>Cirreum.Kernel</AssemblyName>
 		<RootNamespace>Cirreum</RootNamespace>
-		<Description>Foundational base for the Cirreum framework. Provides cross-host abstractions, contracts, value types, and sentinels consumed by every Cirreum package — IUserState, IApplicationUser, IDomainApplicationBuilder, UserProfile, IApplicationState, authentication primitives, the INotification markers, the message registry, and the framework bootstrap surface.</Description>
+		<Description>Foundational base for the Cirreum framework. Provides cross-host abstractions, contracts, value types, and sentinels consumed by every Cirreum package — IUserState, IApplicationUser, IDomainApplicationBuilder, UserProfile, IApplicationState, authentication primitives, the IDomainEvent markers, the message registry, and the framework bootstrap surface.</Description>
 		<PackageTags>cirreum;kernel;foundation;abstractions;framework</PackageTags>
 		<!--
 			IsAotCompatible is intentionally NOT set. Several patterns extracted from Cirreum.Core 5.x
@@ -22,11 +22,9 @@
 			Allowed dependencies here are .NET BCL / Microsoft.Extensions.* / well-known external NuGets only.
 		-->
 		<PackageReference Include="SmartFormat" Version="3.7.0" />
-		<PackageReference Include="OpenTelemetry.Api" Version="1.20.1" />
-		<PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.20.1" />
-		<PackageReference Include="Microsoft.Extensions.Telemetry.Abstractions" Version="10.11.1" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+		<PackageReference Include="OpenTelemetry.Api" Version="1.22.0" />
+		<PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
+		<PackageReference Include="Microsoft.Extensions.Telemetry.Abstractions" Version="11.1.0" />
 	</ItemGroup>
 
 	<!-- InternalsVisibleTo: Local Development Only -->

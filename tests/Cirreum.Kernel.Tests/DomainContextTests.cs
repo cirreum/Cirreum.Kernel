@@ -18,6 +18,13 @@ public class DomainContextTests {
 	}
 
 	[Theory]
+	[InlineData(5)]
+	[InlineData(6)]
+	public void Numbers_of_removed_runtime_types_are_not_reused(int number) {
+		Enum.IsDefined((DomainRuntimeType)number).Should().BeFalse();
+	}
+
+	[Theory]
 	[InlineData(DomainRuntimeType.BlazorWasm, ActivityKind.Internal)]
 	[InlineData(DomainRuntimeType.MauiHybrid, ActivityKind.Internal)]
 	[InlineData(DomainRuntimeType.Console, ActivityKind.Server)]

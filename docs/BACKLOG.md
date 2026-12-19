@@ -19,18 +19,4 @@ upgrade, a coordinated multi-repo rollout).
 
 ## Queued
 
-### Remove `DomainRuntimeType.Function` and `UnitTest`
-
-**SemVer:** Major
-**Trigger:** Kernel 3.0.0, on the .NET 11 branch.
-**Noted:** 2026-12-14
-
-No host sets either. `Function` named the retired serverless host. Under `UnitTest`, a policy that
-lists only real hosts is skipped, so a test can pass without the policy running; a test names the
-host it is testing.
-
-- The other members keep their numbers, and 5 and 6 are not reused.
-- `MauiHybrid` stays: a MAUI Blazor Hybrid host is wanted, and it is a client like `BlazorWasm`.
-- `Console` keeps its name and means the backend host. There is no general client member.
-- Removing a member breaks any `switch` over the enum, any policy that lists it in
-  `SupportedRuntimeTypes`, and any configuration that names it. List each in `MIGRATION-v3.md`.
+_Nothing queued._
