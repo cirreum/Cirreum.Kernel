@@ -346,13 +346,13 @@ public interface IDateTimeClock {
 					localOffset = new DateTimeOffset(
 						TimeZoneInfo.ConvertTimeFromUtc(utcTime, timeZone),
 						timeZone.GetUtcOffset(utcTime));
-				} catch (ArgumentException) {
-					// Handle potential ambiguous time during DST transition
-					// (e.g., when clock falls back and same time occurs twice)
-					// Choose the standard time (non-DST) interpretation
-					var utcTime = TimeZoneInfo.ConvertTimeToUtc(
-						dateTime,
-						localTz);
+				} catch (ArgumentException) when (localTz.IsInvalidTime(dateTime)) {
+					// The clock skipped this time when daylight saving began. Read it with the
+					// standard offset, which moves it forward by the length of the gap.
+					// (A repeated time does not throw; it is already read as standard time.)
+					var utcTime = DateTime.SpecifyKind(
+						dateTime - localTz.GetUtcOffset(dateTime),
+						DateTimeKind.Utc);
 					localOffset = new DateTimeOffset(
 						TimeZoneInfo.ConvertTimeFromUtc(utcTime, timeZone),
 						timeZone.GetUtcOffset(utcTime));

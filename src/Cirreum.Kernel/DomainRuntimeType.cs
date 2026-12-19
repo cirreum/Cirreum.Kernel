@@ -3,33 +3,38 @@
 /// <summary>
 /// The support runtime types.
 /// </summary>
+/// <remarks>
+/// The values are compiled into consuming assemblies, so a member never changes its number and
+/// the number of a removed member is never reused.
+/// </remarks>
 public enum DomainRuntimeType {
 	/// <summary>
 	/// A Blazor WASM client application.
 	/// </summary>
-	BlazorWasm,
+	BlazorWasm = 0,
 	/// <summary>
-	/// A MAUI Blazer Hybrid client application.
+	/// A MAUI Blazor Hybrid client application.
 	/// </summary>
-	MauiHybrid,
+	MauiHybrid = 1,
 	/// <summary>
-	/// A Console Client application - CLI apps, scripts, admin tools
+	/// A backend console application: a daemon, worker, scheduled job or operator tool that runs
+	/// with the application's own credentials and no signed-in user.
 	/// </summary>
-	Console,
+	Console = 2,
 	/// <summary>
 	/// A server that hosts a Web API (Jwt/Authorization)
 	/// </summary>
-	WebApi,
+	WebApi = 3,
 	/// <summary>
 	/// A server that hosts a Web APP (OIDC/Authentication)
 	/// </summary>
-	WebApp,
+	WebApp = 4,
 	/// <summary>
 	/// A serverless function application (Azure Functions, AWS Lambda, etc.)
 	/// </summary>
-	Function,
+	Function = 5,
 	/// <summary>
 	/// A unit test runtime.
 	/// </summary>
-	UnitTest
+	UnitTest = 6
 }

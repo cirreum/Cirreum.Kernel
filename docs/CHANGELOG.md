@@ -12,8 +12,21 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+### Changed
+
+- **`DomainContext.EntryPointActivityKind` is evaluated on each read.** It returns `Internal` when
+  an activity is already current, so an operation or domain event inside an ASP.NET Core request is
+  no longer a second `Server` span for that request. With none current it returns the host's kind.
+  Backends that count `Server` spans as requests will show fewer.
+- The host's kind for `Console` is now `Server` (was `Client`), and for `BlazorWasm` and
+  `MauiHybrid` it is `Internal` (was `Client`): dispatching in-process is not an outbound call.
+- `DomainRuntimeType` members state their numbers. No value changes.
+
 ### Fixed
 
+- `IDateTimeClock.InTimeZone(DateTime, string)` threw for a local time that daylight saving skips.
+  Such a time now moves forward by the length of the gap.
+- `DomainRuntimeType.Console` is documented as what it is, a backend console application.
 - XML documentation no longer refers to the retired serverless host.
 
 ## [2.3.3] - 2026-12-14

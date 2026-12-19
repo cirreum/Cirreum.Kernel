@@ -15,13 +15,14 @@ public static class DomainContext {
 	public const string RuntimeTypeKey = "Cirreum:DomainRuntimeType";
 
 	private static bool _initialized = false;
+	private static ActivityKind _hostActivityKind = ActivityKind.Internal;
 
 	internal static void Initialize(IDomainEnvironment domainEnvironment) {
 		if (!_initialized) {
 			_initialized = true;
 			Environment = domainEnvironment.EnvironmentName;
 			RuntimeType = domainEnvironment.RuntimeType;
-			EntryPointActivityKind = ResolveActivityKind(domainEnvironment.RuntimeType);
+			_hostActivityKind = ResolveHostActivityKind(domainEnvironment.RuntimeType);
 		}
 	}
 
@@ -34,36 +35,33 @@ public static class DomainContext {
 
 	/// <summary>
 	/// The <see cref="DomainRuntimeType"/> the host bootstrapped under (WebApi, BlazorWasm,
-	/// Function, etc.). Read by higher layers for runtime-aware behavior. Set internally
+	/// Console, etc.). Read by higher layers for runtime-aware behavior. Set internally
 	/// via <see cref="Initialize"/>.
 	/// </summary>
 	public static DomainRuntimeType RuntimeType { get; private set; } = DomainRuntimeType.WebApi;
 
 	/// <summary>
-	/// The OpenTelemetry <see cref="ActivityKind"/> derived from <see cref="RuntimeType"/> at
-	/// framework initialization — for spans representing the point where work <em>enters</em> this
-	/// host, and only those.
+	/// The OpenTelemetry <see cref="ActivityKind"/> for a span that may be the point where work
+	/// <em>enters</em> this host: <see cref="ActivityKind.Internal"/> when an activity is already
+	/// current, otherwise the kind that suits <see cref="RuntimeType"/>.
 	/// </summary>
 	/// <remarks>
 	/// <para>
-	/// <b>Use this only for an entry-point span.</b> <see cref="ActivityKind"/> describes the role a
-	/// single span plays in a trace, not the role of the process emitting it: one host emits
-	/// <see cref="ActivityKind.Server"/> for the request it handles, then
-	/// <see cref="ActivityKind.Client"/> for the call it makes downstream, then
-	/// <see cref="ActivityKind.Producer"/> for the message it publishes — all in the same request.
-	/// A backend reconstructs topology by pairing a <see cref="ActivityKind.Client"/> span with the
-	/// <see cref="ActivityKind.Server"/> span it called, so a wrong kind does not merely mislabel a
-	/// span, it draws the wrong graph.
+	/// Evaluated on every read. An activity that is already current means the work entered earlier —
+	/// an ASP.NET Core request, or an enclosing operation — so a second entry span would count the
+	/// same work twice. With none current, the span is the entry point:
+	/// <see cref="ActivityKind.Server"/> on a server or console host, and
+	/// <see cref="ActivityKind.Internal"/> on a client, where dispatching is not an outbound call.
 	/// </para>
 	/// <para>
-	/// This property answers a different question — <em>what kind of host is this</em> — and the two
-	/// coincide at exactly one span per request: the one where work arrives. Conductor's operation
-	/// dispatch and notification publish are those spans, which is why they are its only consumers.
+	/// <b>Use this only for a span that can be an entry point.</b> <see cref="ActivityKind"/>
+	/// describes the role a single span plays in a trace, not the role of the process emitting it.
+	/// Conductor's operation dispatch and domain-event publish are its only consumers.
 	/// </para>
 	/// <para>
 	/// <b>Everywhere else, state the intrinsic kind.</b> A span's role does not change with the host:
 	/// an outbound HTTP call is <see cref="ActivityKind.Client"/> whether it originates from a web
-	/// API, a function, or a WebAssembly client; publishing to a broker is
+	/// API, a console, or a WebAssembly client; publishing to a broker is
 	/// <see cref="ActivityKind.Producer"/>; consuming from one is
 	/// <see cref="ActivityKind.Consumer"/>; startup and in-process work is
 	/// <see cref="ActivityKind.Internal"/>. Using this property for those would, on a server host,
@@ -77,24 +75,21 @@ public static class DomainContext {
 	/// stating it records that the choice was made.
 	/// </para>
 	/// </remarks>
-	public static ActivityKind EntryPointActivityKind { get; private set; } = ActivityKind.Internal;
+	public static ActivityKind EntryPointActivityKind =>
+		ResolveEntryPointActivityKind(_hostActivityKind, Activity.Current);
 
-	private static ActivityKind ResolveActivityKind(DomainRuntimeType runtimeType) {
+	internal static ActivityKind ResolveEntryPointActivityKind(ActivityKind hostKind, Activity? current) =>
+		current is null ? hostKind : ActivityKind.Internal;
+
+	internal static ActivityKind ResolveHostActivityKind(DomainRuntimeType runtimeType) {
 		return runtimeType switch {
 
-			// Client applications - user-facing interfaces
-			DomainRuntimeType.BlazorWasm => ActivityKind.Client,
-			DomainRuntimeType.MauiHybrid => ActivityKind.Client,
-			DomainRuntimeType.Console => ActivityKind.Client,
-
-			// Server applications - handle incoming requests
+			// Hosts that receive work: requests, jobs and background work
 			DomainRuntimeType.WebApi => ActivityKind.Server,
 			DomainRuntimeType.WebApp => ActivityKind.Server,
+			DomainRuntimeType.Console => ActivityKind.Server,
 
-			// Internal/background processing
-			DomainRuntimeType.Function => ActivityKind.Internal,
-			DomainRuntimeType.UnitTest => ActivityKind.Internal,
-
+			// Clients dispatch in-process; the calls they make carry their own Client spans
 			_ => ActivityKind.Internal
 		};
 	}

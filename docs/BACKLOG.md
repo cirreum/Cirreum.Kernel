@@ -19,40 +19,18 @@ upgrade, a coordinated multi-repo rollout).
 
 ## Queued
 
-### Align `DomainRuntimeType` with the hosts that exist
+### Remove `DomainRuntimeType.Function` and `UnitTest`
 
 **SemVer:** Major
-**Trigger:** The next Kernel major, or a new host that needs a value of its own.
+**Trigger:** Kernel 3.0.0, on the .NET 11 branch.
 **Noted:** 2026-12-14
 
-The framework has three hosts: server, console and browser. `DomainRuntimeType` has seven
-members, and three of them are set by no host:
+No host sets either. `Function` named the retired serverless host. Under `UnitTest`, a policy that
+lists only real hosts is skipped, so a test can pass without the policy running; a test names the
+host it is testing.
 
-| Member | Set by | Read by |
-|---|---|---|
-| `BlazorWasm` | the browser host | introspection (client/server split), activity kind |
-| `WebApi`, `WebApp` | the server host, from configuration | the server host (antiforgery, sign-in endpoints), the authentication provider mapping, activity kind |
-| `Console` | the console host | activity kind |
-| `Function` | nothing, since the serverless host was retired | activity kind |
-| `MauiHybrid` | nothing; no such host was built | introspection, activity kind |
-| `UnitTest` | nothing in shipped code | activity kind |
-
-Shape of the work:
-
-- Remove `Function`. Decide `MauiHybrid` and `UnitTest` separately: each is unused today, but
-  one names a host that may be built and the other may be set by application tests.
-- Keep `WebApi` and `WebApp` as two values. The server host behaves differently for each, so
-  "server" is not one runtime type.
-- `Console` means a backend console: a daemon, worker, scheduled job or operator tool that runs
-  with the application's own credentials and no signed-in user. It is not a client console
-  application, where a person signs in and the program calls an API on their behalf; no such
-  host exists. The member is documented as "A Console Client application - CLI apps, scripts,
-  admin tools" and maps to `ActivityKind.Client`, both of which describe the client shape.
-  Reword the member, and decide whether `Client` is still the right activity kind; changing it
-  alters emitted telemetry.
-- Naming, decided 2026-12-14: `Console` keeps its name and means the backend host
-  (`Cirreum.Services.Console`, `Cirreum.Runtime.Console`). A client console host, if ever
-  built, is named `Cli` or `Console.Client` and takes its own member; the choice between the
-  two is made when that host is designed.
-- Removing a member breaks any `switch` over the enum and any policy validator that lists it
-  in `SupportedRuntimeTypes`, so the change is a major and every layer above re-pins.
+- The other members keep their numbers, and 5 and 6 are not reused.
+- `MauiHybrid` stays: a MAUI Blazor Hybrid host is wanted, and it is a client like `BlazorWasm`.
+- `Console` keeps its name and means the backend host. There is no general client member.
+- Removing a member breaks any `switch` over the enum, any policy that lists it in
+  `SupportedRuntimeTypes`, and any configuration that names it. List each in `MIGRATION-v3.md`.
