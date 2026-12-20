@@ -9,7 +9,13 @@ using System.Text.Json.Serialization;
 /// </summary>
 public record UserProfileOrganization {
 
-	public static UserProfileOrganization Empty { get; } = new UserProfileOrganization {
+	/// <summary>
+	/// A new organization with no information. To test for one, use <see cref="IsEmpty"/>.
+	/// </summary>
+	/// <remarks>
+	/// Each read returns its own instance, because the lists it holds can be added to.
+	/// </remarks>
+	public static UserProfileOrganization Empty => new() {
 		OrganizationId = "None"
 	};
 

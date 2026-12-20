@@ -19,6 +19,25 @@ upgrade, a coordinated multi-repo rollout).
 
 ## Queued
 
+### `UserProfile.Anonymous` is one mutable object
+
+**SemVer:** Major
+**Trigger:** Kernel 3.0.0, on the .NET 11 branch.
+**Noted:** 2026-12-19
+
+Every anonymous caller in the process gets the same profile, and its properties can be set, so a value set
+for one would appear for all. Nothing in the framework sets one. Return a new instance on each read. Major
+because it is a public field, and a property in its place breaks assemblies compiled against it.
+
+### Let enrichers set directory roles
+
+**SemVer:** Minor
+**Trigger:** The fix for lost directory roles in the Graph profile enricher.
+**Noted:** 2026-12-19
+
+`UserProfileOrganization.DirectoryGroupsRaw` is public so that enrichers can fill it, but
+`DirectoryRolesRaw` is internal and `DirectoryRoles` is a read-only copy. No package can set directory roles.
+
 ### Remove `DomainRuntimeType.Function` and `UnitTest`
 
 **SemVer:** Major

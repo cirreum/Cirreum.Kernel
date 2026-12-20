@@ -12,6 +12,14 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+### Security
+
+- **User profiles no longer share their organization's lists.** `UserProfileOrganization.Empty` was one
+  object for the whole process, and every `UserProfile` started from it, so a group or metadata value
+  added to one user's profile appeared in every other. A tenant id did not separate them, because copying
+  the organization keeps the same lists. `Empty` now returns a new instance on each read. To test for an
+  empty organization, use `IsEmpty`: two reads of `Empty` are not equal.
+
 ## [2.4.1] - 2026-12-19
 
 ### Fixed
