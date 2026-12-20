@@ -12,6 +12,8 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+## [2.4.2] - 2026-12-19
+
 ### Security
 
 - **User profiles no longer share their organization's lists.** `UserProfileOrganization.Empty` was one
