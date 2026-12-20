@@ -45,7 +45,7 @@ public record UserProfileOrganization {
 	/// <summary>
 	/// Additional provider-specific metadata
 	/// </summary>
-	public ImmutableDictionary<string, object> Metadata { get; init => field = value ?? ImmutableDictionary<string, object>.Empty; }
-		= ImmutableDictionary<string, object>.Empty;
+	public ImmutableDictionary<string, object> Metadata { get; init => field = value ?? []; }
+		= [];
 
 }
