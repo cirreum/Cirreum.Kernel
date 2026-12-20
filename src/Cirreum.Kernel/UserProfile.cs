@@ -10,7 +10,11 @@ using System.Text.Json.Serialization;
 /// for EntraID, Enterprise attributes, Organization details and a dictionary for unspecified
 /// attributes or claims.
 /// </summary>
-public sealed class UserProfile {
+/// <remarks>
+/// A host builds one and an <see cref="IUserProfileEnricher"/> fills it in. Everything else reads it as
+/// <see cref="IReadOnlyUserProfile"/>.
+/// </remarks>
+public sealed class UserProfile : IReadOnlyUserProfile {
 
 	/// <summary>
 	/// Indicates if the profile has been enriched.
@@ -112,6 +116,7 @@ public sealed class UserProfile {
 	/// Additional phone numbers
 	/// </summary>
 	public List<string>? PhoneNumbers { get; set; } = [];
+	IReadOnlyList<string>? IReadOnlyUserProfile.PhoneNumbers => this.PhoneNumbers;
 
 	// Address Claims (address scope)
 	public UserProfileAddress? Address { get; set; }
@@ -214,6 +219,7 @@ public sealed class UserProfile {
 	/// Any extra/unknown claims or profile data.
 	/// </summary>
 	public Dictionary<string, string> AdditionalData { get; set; } = [];
+	IReadOnlyDictionary<string, string> IReadOnlyUserProfile.AdditionalData => this.AdditionalData;
 
 
 	[JsonConstructor]
@@ -254,7 +260,10 @@ public sealed class UserProfile {
 		this.CreatedAt = DateTimeOffset.Now;
 	}
 
-	public static readonly UserProfile Anonymous = new UserProfile(AnonymousUser.Shared, TimeZoneInfo.Local.Id) {
+	/// <summary>
+	/// The profile of a caller who is not signed in. One object for the whole process.
+	/// </summary>
+	public static IReadOnlyUserProfile Anonymous { get; } = new UserProfile(AnonymousUser.Shared, TimeZoneInfo.Local.Id) {
 		Picture = "/assets/images/guest-user-icon.svg",
 		CreatedAt = DateTimeOffset.Now
 	};

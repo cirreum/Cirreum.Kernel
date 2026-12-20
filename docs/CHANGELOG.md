@@ -17,6 +17,17 @@ guides linked at the bottom of each entry.
 - Targets `net11.0` only. `net10.0` applications stay on 2.x.
 - Removed `DomainRuntimeType.Function` and `DomainRuntimeType.UnitTest`. No host set either. The
   other members keep their numbers. See [MIGRATION-v3.md](MIGRATION-v3.md).
+- **A profile is read-only outside enrichment.** `IUserState.Profile` and `UserProfile.Anonymous` are the
+  new `IReadOnlyUserProfile`, and the role checks (`IsInRole` and the others) take one. Enrichers still
+  receive a `UserProfile`. `UserProfile.Anonymous` is a property now, not a field.
+- **`UserProfileOrganization` is immutable.** `DirectoryRoles` and `DirectoryGroups` are set with `init`,
+  and `Metadata` is an `ImmutableDictionary`. `DirectoryGroupsRaw` is removed. In JSON the lists are named
+  `directoryRoles` and `directoryGroups`, without `Raw`. `Empty` is one shared object again, which is
+  now safe.
+
+### Added
+
+- Enrichers can set `UserProfileOrganization.DirectoryRoles`. No package could before.
 
 ### Changed
 
@@ -24,6 +35,16 @@ guides linked at the bottom of each entry.
 - `Microsoft.Extensions.DependencyInjection.Abstractions` and
   `Microsoft.Extensions.Logging.Abstractions` are no longer package dependencies: .NET 11 supplies
   them.
+
+## [2.4.2] - 2026-12-19
+
+### Security
+
+- **User profiles no longer share their organization's lists.** `UserProfileOrganization.Empty` was one
+  object for the whole process, and every `UserProfile` started from it, so a group or metadata value
+  added to one user's profile appeared in every other. A tenant id did not separate them, because copying
+  the organization keeps the same lists. `Empty` now returns a new instance on each read. To test for an
+  empty organization, use `IsEmpty`: two reads of `Empty` are not equal.
 
 ## [2.4.1] - 2026-12-19
 

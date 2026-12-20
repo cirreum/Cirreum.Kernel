@@ -111,9 +111,9 @@ public interface IUserState : IUserSession {
 	SubjectKind SubjectKind => SubjectKind.Unknown;
 
 	/// <summary>
-	/// The <see cref="UserProfile"/>
+	/// The user's profile.
 	/// </summary>
-	UserProfile Profile { get; }
+	IReadOnlyUserProfile Profile { get; }
 
 	/// <summary>
 	/// Gets the current <see cref="ClaimsPrincipal"/>. This is maintained for compatibility

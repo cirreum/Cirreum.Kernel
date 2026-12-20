@@ -1,18 +1,18 @@
 ﻿namespace Cirreum;
 
 /// <summary>
-/// Extension methods for <see cref="UserProfile"/>.
+/// Extension methods for <see cref="IReadOnlyUserProfile"/>.
 /// </summary>
 public static class UserProfileExtensions {
 
 	/// <summary>
 	/// Determines whether the user belongs to the specified role.
 	/// </summary>
-	/// <param name="profile">The <see cref="UserProfile"/> instance.</param>
+	/// <param name="profile">The <see cref="IReadOnlyUserProfile"/> instance.</param>
 	/// <param name="role">The role to check.</param>
 	/// <returns>true if the user is in the specified role; otherwise, false.</returns>
 	/// <exception cref="ArgumentNullException">user or role is null.</exception>
-	public static bool IsInRole(this UserProfile profile, string role) {
+	public static bool IsInRole(this IReadOnlyUserProfile profile, string role) {
 		ArgumentNullException.ThrowIfNull(profile);
 		ArgumentNullException.ThrowIfNull(role);
 
@@ -22,11 +22,11 @@ public static class UserProfileExtensions {
 	/// <summary>
 	/// Determines whether the user belongs to any of the specified roles.
 	/// </summary>
-	/// <param name="profile">The <see cref="UserProfile"/> instance.</param>
+	/// <param name="profile">The <see cref="IReadOnlyUserProfile"/> instance.</param>
 	/// <param name="roles">The roles to check.</param>
 	/// <returns>true if the user is in any of the specified roles; otherwise, false.</returns>
 	/// <exception cref="ArgumentNullException">user or roles is null.</exception>
-	public static bool IsInAnyRole(this UserProfile profile, params string[] roles) {
+	public static bool IsInAnyRole(this IReadOnlyUserProfile profile, params string[] roles) {
 		ArgumentNullException.ThrowIfNull(profile);
 		ArgumentNullException.ThrowIfNull(roles);
 
@@ -36,11 +36,11 @@ public static class UserProfileExtensions {
 	/// <summary>
 	/// Determines whether the user belongs to all of the specified roles.
 	/// </summary>
-	/// <param name="profile">The <see cref="UserProfile"/> instance.</param>
+	/// <param name="profile">The <see cref="IReadOnlyUserProfile"/> instance.</param>
 	/// <param name="roles">The roles to check.</param>
 	/// <returns>true if the user is in all of the specified roles; otherwise, false.</returns>
 	/// <exception cref="ArgumentNullException">user or roles is null.</exception>
-	public static bool IsInAllRoles(this UserProfile profile, params string[] roles) {
+	public static bool IsInAllRoles(this IReadOnlyUserProfile profile, params string[] roles) {
 		ArgumentNullException.ThrowIfNull(profile);
 		ArgumentNullException.ThrowIfNull(roles);
 

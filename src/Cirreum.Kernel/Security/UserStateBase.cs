@@ -9,7 +9,7 @@ public abstract class UserStateBase : IUserState {
 
 	protected ClaimsPrincipal _principal = AnonymousUser.Shared;
 	protected ClaimsIdentity _identity = AnonymousUser.Shared.Identity;
-	protected UserProfile _profile = UserProfile.Anonymous;
+	protected IReadOnlyUserProfile _profile = UserProfile.Anonymous;
 	protected bool _isAuthenticated;
 
 	private Type? _applicationUserType; // Track the actual type
@@ -34,13 +34,16 @@ public abstract class UserStateBase : IUserState {
 	// -------------------------------------------------------------
 
 	/// <inheritdoc/>
-	public UserProfile Profile => this._profile;
+	public IReadOnlyUserProfile Profile => this._profile;
 
 	/// <inheritdoc/>
 	public ClaimsPrincipal Principal => this._principal;
 
 	protected void EnrichmentComplete() {
-		this.Profile.IsEnriched = true;
+		// The anonymous profile belongs to the whole process, and is never enriched.
+		if (this._profile is UserProfile profile && !ReferenceEquals(profile, UserProfile.Anonymous)) {
+			profile.IsEnriched = true;
+		}
 	}
 
 	// IUserSession
